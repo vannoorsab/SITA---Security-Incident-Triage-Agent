@@ -1,8 +1,8 @@
 $ErrorActionPreference = "Stop"
 
 # --- CONFIGURATION ---
-$PROJECT_ID = "ardent-bulwark-448011-i1"
-$REGION = "us-central1"
+$PROJECT_ID = ""
+$REGION = ""
 
 Write-Host "Deploying SITA to GCP Project: $PROJECT_ID in $REGION" -ForegroundColor Cyan
 
@@ -117,7 +117,7 @@ gcloud run deploy sita-mentor `
     --platform managed `
     --region $REGION `
     --allow-unauthenticated `
-    --set-env-vars "GOOGLE_API_KEY=AIzaSyBWLei-dXfK2PaJSw-vjdJnYHUe73MoJwg" `
+    --set-env-vars "GOOGLE_API_KEY=" `
     --quiet
 $MentorUrl = (gcloud run services describe sita-mentor --platform managed --region $REGION --format 'value(status.url)')
 Write-Host "sita-mentor deployed at: $MentorUrl" -ForegroundColor Green
@@ -150,7 +150,7 @@ foreach ($Service in $Agents.Keys) {
         --platform managed `
         --region $REGION `
         --allow-unauthenticated `
-        --set-env-vars="BACKEND_URL=$BACKEND_URL,GOOGLE_API_KEY=AIzaSyBWLei-dXfK2PaJSw-vjdJnYHUe73MoJwg" `
+        --set-env-vars="BACKEND_URL=$BACKEND_URL,GOOGLE_API_KEY=" `
         --quiet
 }
 
