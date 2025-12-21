@@ -2,8 +2,8 @@
 set -e
 
 # Configuration
-PROJECT_ID="ardent-bulwark-448011-i1"
-REGION="us-central1"
+PROJECT_ID=""
+REGION=""
 
 echo "Deploying SITA to GCP Project: $PROJECT_ID in $REGION"
 
@@ -21,7 +21,7 @@ gcloud run deploy sita-backend \
   --platform managed \
   --region $REGION \
   --allow-unauthenticated \
-  --set-env-vars MONGO_URI="mongodb+srv://vanursab18_db_user:xbfMJG5AOcokDygE@sita.1mjl34v.mongodb.net/?appName=SITA." # USER: UPDATE THIS
+  --set-env-vars MONGO_URI="" # USER: UPDATE THIS
 
 # Get the Backend URL
 BACKEND_URL=$(gcloud run services describe sita-backend --platform managed --region $REGION --format 'value(status.url)')
