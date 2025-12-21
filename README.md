@@ -17,7 +17,7 @@ Watch the full walkthrough and capabilities demonstration:
 <video src="sita-demo.mp4" controls="controls" muted="muted" style="max-width: 100%;">
 </video>
 
-*(Note: If video does not play, [download it here](sita-demo.mp4))*
+
 
 ## 🌟 Key Features
 
