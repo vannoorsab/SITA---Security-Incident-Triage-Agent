@@ -1,214 +1,50 @@
-# 🔐 SITA – Security Incident Triage Agent
+# SITA - Security Incident Triage Agent
 
-AI-Powered Real-Time Cloud Security Monitoring for Modern Teams
+**SITA** is an AI-powered autonomous security agent designed to revolutionize cloud security operations. By integrating real-time threat detection, automated triage, and intelligent reasoning, SITA acts as a force multiplier for SOC teams, reducing alert fatigue and accelerating incident response.
 
----
-![Home](./home.png)
+![SITA Architecture](sita-arch.jpg)
+*High-level architecture of the SITA ecosystem.*
 
-## 🌟 Introduction
+## 🚀 Live Demo
 
-Cloud platforms generate thousands of logs every minute, including:
+Experience SITA in action:  
+**[Launch Live Dashboard](https://sita-frontend-w2j6srudja-uc.a.run.app)**
 
-* Authentication failures
-* Access events
-* Network anomalies
-* System warnings
-* User activity trails
+## 📺 Demo Video
 
-Security teams still struggle with:
+Watch the full walkthrough and capabilities demonstration:
 
-* ❗ Manual log review
-* ❗ Delayed detection
-* ❗ Siloed monitoring tools
-* ❗ No unified threat visibility
+[![SITA Demo](https://img.youtube.com/vi/YOUR_VIDEO_ID/0.jpg)](https://www.youtube.com/watch?v=YOUR_VIDEO_ID)
 
-To solve this, **SITA – Security Incident Triage Agent** provides an end-to-end real-time cloud security monitoring platform powered by AI.
+*(Replace `YOUR_VIDEO_ID` with the actual YouTube video ID)*
 
----
+## 🌟 Key Features
 
-## ✅ SITA Alerts – Key Capabilities
+*   **Real-time Threat Detection:** Ingests and analyzes logs from Google Cloud Logging and Pub/Sub in real-time.
+*   **Autonomous Triage:** AI agents automatically categorize, score, and prioritize alerts based on severity and MITRE ATT&CK mapping.
+*   **Interactive Agent Console:** Visualize agent collaboration, reasoning chains, and live activity streams.
+*   **Instant Log Triage:** Natural language search and filtering for rapid log investigation.
+*   **Incident Timeline:** Chronological replay of attack progression and security events.
+*   **Automated Remediation:** Generates and proposes remediation plans for critical incidents.
 
-* ⚡ **AI-driven log analysis**
-* ☁ **One-click GCP integration** (Pub/Sub + Logging Sink)
-* 📡 **Real-time alerts via WebSockets**
-* 📊 **Live cybersecurity dashboards**
-* 💾 **Historical log storage with MongoDB**
-* 🎨 **Dark-mode UI optimized for SOC workflows**
-* 🤖 **Live AI Agent** → [https://sita-frontend-310714690883.us-central1.run.app/](https://sita-frontend-310714690883.us-central1.run.app/)
+## 🛠️ Architecture
 
----
+SITA is built on a microservices-inspired architecture:
 
-## 🏗 Architecture
-![Dashboard](./SITA-Architecture.png)
+*   **Frontend:** React, Tailwind CSS, Vite (hosted on Cloud Run).
+*   **Backend:** Node.js, Express, Socket.IO (hosted on Cloud Run).
+*   **Agents:** Python-based AI agents using Vertex AI (Gemini Pro).
+*   **Data:** MongoDB (state), BigQuery (analytics), Pub/Sub (event streaming).
 
-### ⚙ Why This Architecture?
+## 📦 Deployment
 
-* **Serverless backend** → Auto-scales ingestion & processing
-* **Pub/Sub** → Reliable, durable log delivery
-* **Socket.IO** → Instant real-time push alerts
-* **LLM Analyzer** → Contextual understanding of security events
-* **MongoDB** → Ideal for semi-structured log storage
+This repository works seamlessly with Google Cloud Platform (Cloud Run).
 
----
+1.  **Clone the repository**
+2.  **Configure environment variables** (see `.env.example`)
+3.  **Deploy backend:** `gcloud run deploy sita-backend ...`
+4.  **Deploy frontend:** `gcloud run deploy sita-frontend ...`
 
-## 🎯 Problem Statement
+## 📄 License
 
-Cloud logs are:
-
-* Huge
-* Fast-growing
-* Hard to analyze manually
-* Not actionable without context
-
-Incidents often go unnoticed due to:
-
-* ❌ No 24/7 log monitoring
-* ❌ Missing severity & root cause
-* ❌ No real-time alerting
-* ❌ Static dashboards with no live insights
-
----
-
-## 🛡 SITA Alerts – Solution Overview
-
-### ✔ AI Log Analysis
-
-Paste/upload any log to instantly get:
-
-* Severity
-* Category
-* Summary
-* Root Cause
-* Recommended Actions
-
-### ✔ One-Click Cloud Integration
-
-Automatically sets up:
-
-* Pub/Sub Topic
-* Subscription
-* Push Endpoint
-* Logging Sink
-
-### ✔ Real-Time Dashboard Includes:
-
-* Live alert stream
-* Severity distribution charts
-* Time-series attack trends
-* Category-wise breakdown
-* Alerts table with filters
-
-### ✔ SOC-Optimized Dark UI
-
-Clean, fast, security-team friendly.
-
----
-
-## 🧠 How AI Log Analysis Works
-
-**Example Log:**
-
-```
-2025-11-18 07:58:01 ERROR Failed login attempt from IP 1.2.3.4
-```
-
-**AI Output:**
-
-* Severity: High
-* Category: Authentication
-* Summary: Failed login attempt
-* Root Cause: Invalid credentials / brute force attempt
-* Recommended Actions:
-
-  * Check geo-IP
-  * Apply login rate limits
-  * Enforce MFA
-
----
-
-## 🛠 Implementation
-
-### 🖥 Backend (Node.js + Express + Socket.IO)
-
-#### Key Endpoints
-
-| Endpoint         | Purpose                           |
-| ---------------- | --------------------------------- |
-| `/analyze-log`   | AI log analyzer                   |
-| `/logs`          | Fetch stored logs                 |
-| `/connect-cloud` | Auto-setup Pub/Sub + Logging Sink |
-| `/pubsub/push`   | Receive log events                |
-| `/ws`            | WebSocket alerts                  |
-
-### 🎨 Frontend (React + Vite + Tailwind)
-
-**Screens:**
-1️⃣ **Home Page**
-
-* Log input
-* File upload
-* Analyze Log
-* Connect to Cloud
-
-2️⃣ **Dashboard**
-
-* Live alerts
-* Severity charts
-* Time-series graphs
-* Alerts table
-
----
-
-## 📊 Demo Video
-
-*(Placeholder)* [https://youtu.be/ci1u1_demo_link_example](https://youtu.be/ci1u1_demo_link_example)
-
----
-
-## 📈 Results
-
-After deploying SITA Alerts:
-
-* ⚡ Real-time alerts appear instantly
-* 🤖 AI interprets logs with accuracy
-* 🛡 Zero manual log reading
-* 🚨 Threats surface immediately
-* 📊 Dashboard provides complete security visibility
-
----
-
-## 🧭 Future Enhancements
-
-* Multi-cloud support (AWS / Azure)
-* Slack & Teams integrations
-* ML-driven anomaly detection
-* RBAC access control
-* Automated incident response (SOAR)
-
----
-
-## 🏁 Conclusion
-
-**SITA Alerts transforms raw cloud logs into actionable security intelligence in real time.**
-Perfect for teams who want to:
-
-* ✔ Strengthen cloud security
-* ✔ Automate threat monitoring
-* ✔ Add AI to log analysis
-
----
-
-## ⭐ GitHub & Live Agent
-
-* **GitHub:** [https://github.com/vannoorsab/SITA.git](https://github.com/vannoorsab/SITA.git)
-* **Live AI Agent:** [https://sita-frontend-310714690883.us-central1.run.app/](https://sita-frontend-310714690883.us-central1.run.app/)
-
----
-
-## 🔔 Call to Action
-
-To learn more about Google Cloud services and create real-world impact, follow these steps:
-
-* **📚 Register for Code Vipassana sessions**
-* **🤝 Join the meetup group Datapreneur Social**
-* **🚀 Sign up to become a Google Cloud Innovator**
+MIT License.
