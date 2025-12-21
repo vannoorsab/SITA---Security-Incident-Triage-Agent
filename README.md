@@ -14,7 +14,10 @@ Experience SITA in action:
 
 Watch the full walkthrough and capabilities demonstration:
 
-[![SITA Demo](https://img.youtube.com/vi/hR42d7y3Ws4/0.jpg)](https://www.youtube.com/watch?v=hR42d7y3Ws4)
+<video src="sita-demo.mp4" controls="controls" muted="muted" style="max-width: 100%;">
+</video>
+
+*(Note: If video does not play, [download it here](sita-demo.mp4))*
 
 ## 🌟 Key Features
 
