@@ -13,9 +13,7 @@ Experience SITA in action:
 ## 📺 Demo Video
 
 Watch the full walkthrough and capabilities demonstration:
-
-<video src="sita-demo.mp4" controls="controls" muted="muted" style="max-width: 100%;">
-</video>
+**[Watch demo video](https://drive.google.com/file/d/1ZY8RZbD0mth0Xkr3sOxZcsUtZtAgBpBO/view?usp=sharing)**
 
 
 
@@ -46,6 +44,3 @@ This repository works seamlessly with Google Cloud Platform (Cloud Run).
 3.  **Deploy backend:** `gcloud run deploy sita-backend ...`
 4.  **Deploy frontend:** `gcloud run deploy sita-frontend ...`
 
-## 📄 License
-
-MIT License.
